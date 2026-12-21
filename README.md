@@ -26,4 +26,4 @@ The marketing site for FailMore. Plain HTML, CSS and a little JavaScript, no bui
 6. Wait for DNS to update (minutes to a few hours), then tick "Enforce HTTPS" in Settings → Pages
 
 ## Credits
-Archivo font (SIL Open Font License), lottie-web (MIT), flame animation by Tom Fabre (Lottie Simple License), some workout icons in the screenshots by Lorc and Delapouite at game-icons.net (CC BY 3.0)
+Manrope font (SIL Open Font License), lottie-web (MIT), flame animation by Tom Fabre (Lottie Simple License), some workout icons in the screenshots by Lorc, Delapouite, Skoll and Carl Olsen at game-icons.net (CC BY 3.0)

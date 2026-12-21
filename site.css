@@ -1,14 +1,14 @@
 /* FailUp marketing site. Same tokens as the app (styles.css in the app repo). */
-@font-face { font-family: 'Archivo'; font-weight: 100 900; font-style: normal; font-display: swap; src: url('assets/fonts/archivo-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-weight: 200 800; font-style: normal; font-display: swap; src: url('assets/fonts/manrope-latin-wght-normal.woff2') format('woff2'); }
 
 :root {
   --bg: #ebebeb; --bg-soft: #f4f4f5; --surface: #fff; --field: #f2f3f4; --hair: #ececee;
   --ink: #111; --sec: #5f636b; --sub: #828282;
-  --purple: #6c5ce7; --purple-dk: #5346c4; --deep: #2c1f8f; --lilac: #eeebfd; --fbox: #8f7ff5;
+  --purple: #5847d4; --purple-dk: #5346c4; --deep: #2c1f8f; --lilac: #eeebfd; --fbox: #8f7ff5;
   --yellow: #FFC83D; --green: #1f9d55; --green-bg: #e7f6ec;
   --r-card: 20px; --shadow: 0 8px 24px rgba(20,20,23,.08); --shadow-lg: 0 16px 40px rgba(20,10,80,.35);
-  --sans: 'Archivo', -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif;
-  --vib: radial-gradient(120% 80% at 85% -10%, #8f7ff5 0%, rgba(143,127,245,0) 55%), linear-gradient(170deg, #6c5ce7 0%, #4f3fd0 55%, #2c1f8f 100%);
+  --sans: 'Manrope', -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --vib: linear-gradient(160deg, #24177f 0%, #2c1f9e 55%, #3626a8 100%);   /* the app's Home header */
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
@@ -270,3 +270,53 @@ h1, h2, h3 { margin: 0; letter-spacing: -.03em; font-weight: 800; }
   .data-row .col-ic { width: 40px; height: 40px; grid-row: span 2; }
   .data-row .col h3 { margin-top: 0; align-self: end; }
 }
+
+/* the app's wordmark in the nav and footer: white over the purple hero, ink once the nav turns white */
+.logo .fm-logo { display: block; height: 22px; width: auto; color: #fff; }
+.nav.solid .logo .fm-logo { color: var(--ink); }
+.foot .logo .fm-logo, footer .logo .fm-logo { color: #fff; }
+.logo small { margin-left: 10px; }
+.nav-cta { white-space: nowrap; }
+@media (max-width: 520px) { .logo small { display: none; } .logo .fm-logo { height: 20px; } }
+
+.nowrap { white-space: nowrap; }
+/* desktop: at least 80px of margin on both sides; the phones scale down with the window instead of jumping at breakpoints */
+@media (min-width: 901px) {
+  .wrap { width: min(1120px, 100% - 160px); }
+  .nav { padding: 0 max(80px, calc((100% - 1120px) / 2)); }
+  .hero-phones { height: clamp(440px, 46vw, 600px); }
+  .phone-front { width: clamp(196px, 20.6vw, 264px); }
+  .phone-back { width: clamp(176px, 18.6vw, 238px); }
+  .feat .phone { width: clamp(220px, 21.9vw, 280px); }
+  .phone-pair .phone { width: clamp(180px, 18.75vw, 240px); }
+  .feat { gap: clamp(32px, 5vw, 64px); }
+  .hero-grid, .price-grid, .privacy-grid { gap: clamp(28px, 4.4vw, 56px); }
+}
+@media (min-width: 901px) { .phone-back { right: 22px; } }   /* its 5 degree tilt stays inside the 80px margin */
+
+/* focus modes */
+.fm-top { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
+.fm-copy h2 { font-size: clamp(2rem, 4.4vw, 3rem); line-height: 1.04; }
+.fm-copy p { font-size: 1.125rem; color: var(--sec); margin: 16px 0 0; max-width: 44ch; }
+.fm-phone { justify-self: center; width: clamp(220px, 21.9vw, 280px); }
+.fm-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 64px; }
+.fm-card { background: var(--bg-soft); border-radius: var(--r-card); padding: 22px 20px; display: flex; flex-direction: column; }
+.fm-card b { font-size: 1.125rem; margin-top: 14px; line-height: 1.2; }
+.fm-card p { margin: 8px 0 14px; color: var(--sec); font-size: .9375rem; line-height: 1.45; flex: 1; }
+.fm-eg { align-self: flex-start; font-size: .8125rem; font-weight: 700; padding: 5px 10px; border-radius: 8px; background: #fff; color: var(--ink); }
+.fm-ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; }
+.fm-ic svg { width: 26px; height: 26px; }
+.fm-goal .fm-ic, .fm-form .fm-ic { background: #eeebfd; color: #5847d4; }
+.fm-goal .fm-eg { color: #5847d4; }
+.fm-find .fm-ic { background: #eef2f7; color: #3b5b7a; }
+.fm-deload .fm-ic { background: #fdf1e3; color: #c26a12; }
+.fm-deload .fm-eg { color: #c26a12; }
+.fm-free .fm-ic { background: #e9e8ee; color: #141414; }
+@media (max-width: 1180px) and (min-width: 901px) { .fm-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } .fm-card { grid-column: span 2; } .fm-card:nth-child(4) { grid-column: 2 / span 2; } }
+@media (max-width: 900px) { .fm-top { grid-template-columns: 1fr; } .fm-phone { width: 250px; } .fm-grid { grid-template-columns: 1fr 1fr; margin-top: 44px; } }
+@media (max-width: 560px) { .fm-grid { grid-template-columns: 1fr; } }
+.fm-eg { white-space: nowrap; }
+
+/* Dec 21: the app's stacked FAIL / MORE logo */
+.logo .fm-logo.fm-stack{ height:34px; }
+@media (max-width: 520px) { .logo .fm-logo.fm-stack { height:30px; } }

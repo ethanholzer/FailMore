@@ -57,7 +57,7 @@ const toastEl = document.querySelector('[data-toast]');
 let toastT;
 const toast = msg => { toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 2400); };
 document.querySelector('[data-share]').addEventListener('click', async () => {
-  const data = { title: 'FailMore', text: 'FailMore is a quality workout tracker. It’s only $8.99, no subscription. You should get it too!', url: location.origin + location.pathname };
+  const data = { title: 'FailMore', text: 'FailMore is a quality workout tracker. Try 3 workouts free, then it’s $8.99 once. No subscription. You should get it too!', url: location.origin + location.pathname };
   if (navigator.share) { try { await navigator.share(data); } catch {} return; }
   try { await navigator.clipboard.writeText(data.url); toast('Link copied'); } catch { toast(data.url); }
 });

@@ -14,11 +14,11 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <script src="../assets/workout-icons.js"></script>
   <style>
-    @font-face { font-family: 'Archivo'; src: url('../assets/fonts/archivo-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
-    :root { --ink: #111; --sec: #5f636b; --purple: #6c5ce7; --lilac: #eeebfd; --yellow: #FFC83D; --bg: #f4f4f7;
+    @font-face { font-family: 'Manrope'; src: url('../assets/fonts/manrope-latin-wght-normal.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+    :root { --ink: #111; --sec: #5f636b; --purple: #5847d4; --lilac: #eeebfd; --yellow: #FFC83D; --bg: #f4f4f7;
       --vib: radial-gradient(120% 80% at 85% -10%, #8f7ff5 0%, rgba(143,127,245,0) 55%), linear-gradient(170deg, #6c5ce7 0%, #4f3fd0 55%, #2c1f8f 100%); }
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100dvh; font-family: 'Archivo', -apple-system, system-ui, sans-serif; color: var(--ink); background: var(--vib); -webkit-font-smoothing: antialiased; }
+    body { margin: 0; min-height: 100dvh; font-family: 'Manrope', -apple-system, system-ui, sans-serif; color: var(--ink); background: var(--vib); -webkit-font-smoothing: antialiased; }
     .wrap { width: min(480px, 100% - 32px); margin-inline: auto; padding: max(28px, env(safe-area-inset-top)) 0 max(32px, env(safe-area-inset-bottom)); }
     .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; line-height: 1; }
     .logo { display: inline-block; line-height: 1; color: #fff; font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; text-decoration: none; }
@@ -110,7 +110,7 @@
       $('mark').innerHTML = tile(w);
       const muscles = [...new Set(w.x.map(e => e[2]).filter(Boolean))];
       if (muscles.length) { $('tags').innerHTML = muscles.map(m => `<span class="mtag" style="--wc:${esc(w.c)}">${esc(m)}</span>`).join(''); $('tags').hidden = false; }
-      $('lineup').innerHTML = w.x.map((e, i) => `<li><span class="badge sq" style="--wc:${esc(w.c || '#6c5ce7')}">${i + 1}</span><span class="day"><b>${esc(e[1])}</b><small>${e[4]} × ${e[5]} · ${esc(e[3])}</small></span></li>`).join('');
+      $('lineup').innerHTML = w.x.map((e, i) => `<li><span class="badge sq" style="--wc:${esc(w.c || '#6c5ce7')}">${i + 1}</span><span class="day"><b>${esc(e[1])}</b><small>${e[4]} × ${e[5]}, ${esc(e[3])}</small></span></li>`).join('');
       $('lineup').hidden = false;
       return;
     }
